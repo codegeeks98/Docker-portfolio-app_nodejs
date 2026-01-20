@@ -1,18 +1,14 @@
-FROM node:18-alpine
+FROM node:18-slim
+#Setting the Base image
 
-# Set the working directory
 WORKDIR /app
 
-# Copy package files and install dependencies
-COPY package*.json ./
+#Copying all the source code files from local to /app
+COPY . .
+
+#To build code and install the dependencies, libraries
 RUN npm install
 
-# Copy the entire project and build the application
-COPY . .
-RUN npm run build
-
-# Expose the application port
 EXPOSE 3000
 
-# Start the application
-CMD ["npm", "start"]
+CMD ["npm","run","dev"]
